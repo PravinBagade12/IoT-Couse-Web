@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital course website for Internet of Things (IoT), B.Sc. Electronics.">
+  <title>Internet of Things | Digital Course Website</title>
+  <style>
+    :root{
+      --navy:#102a43; --blue:#1769aa; --blue2:#eaf3fb; --gold:#e5a000;
+      --ink:#243447; --muted:#627487; --paper:#f5f8fb; --white:#fff;
+      --line:#dce5ed; --green:#237a57; --shadow:0 8px 24px rgba(16,42,67,.08);
+      --radius:15px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+    a{color:var(--blue)}
+    .topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 3px 12px #102a4330}
+    .navwrap{max-width:1180px;margin:auto;padding:0 22px;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.2px}
+    .brandmark{width:38px;height:38px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px}
+    nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+    nav a{color:#e9f1f8;text-decoration:none;padding:9px 10px;border-radius:8px;font-size:13px;font-weight:600}
+    nav a:hover,nav a:focus{background:#ffffff1c;color:#fff;outline:2px solid #fff;outline-offset:1px}
+    .menu-btn{display:none;background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:8px 11px;font-size:20px}
+    .hero{background:linear-gradient(120deg,#102a43 0%,#174f7c 62%,#1b6c9f 100%);color:#fff;padding:58px 22px 46px}
+    .hero-inner{max-width:1120px;margin:auto}
+    .eyebrow{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#ffd166;font-weight:800}
+    h1{font-size:clamp(34px,5vw,54px);line-height:1.12;margin:10px 0 12px}
+    .tagline{max-width:720px;font-size:18px;color:#e2edf6;margin:0 0 22px}
+    .chips{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 24px}
+    .chip{border:1px solid #ffffff50;background:#ffffff14;border-radius:30px;padding:6px 12px;font-size:12px;color:#f4f8fb}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;border:1px solid #fff;border-radius:9px;padding:10px 15px;text-decoration:none;font-weight:700;font-size:13px}
+    .btn.primary{background:var(--gold);border-color:var(--gold);color:#172b3e}
+    .btn.secondary{color:#fff;background:#ffffff12}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:32px;max-width:760px}
+    .stat{background:#ffffff16;border:1px solid #ffffff2b;border-radius:12px;padding:14px;text-align:center}
+    .stat strong{display:block;font-size:25px;color:#ffd166;line-height:1.2}
+    .stat span{font-size:12px;color:#e7f0f7}
+    .container{max-width:1120px;margin:auto;padding:0 22px}
+    .intro-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;margin-top:26px}
+    .panel,.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .panel{padding:22px}
+    .panel h2,.panel h3{margin-top:0}
+    .faculty-placeholder{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+    .avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font-size:20px;font-weight:800}
+    .muted{color:var(--muted)}
+    .notice{border-left:4px solid var(--gold);background:#fff8e6;border-radius:8px;padding:12px 14px;margin:10px 0}
+    section{padding:54px 0}
+    section.alt{background:#edf3f8}
+    .section-head{margin-bottom:22px}
+    .section-head .kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);font-weight:800}
+    h2{font-size:29px;color:var(--navy);margin:4px 0 7px;line-height:1.25}
+    .section-head p{margin:0;color:var(--muted);max-width:760px}
+    h3{color:var(--navy);font-size:18px;margin:0 0 8px}
+    .table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+    table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}
+    th{background:var(--navy);color:#fff;text-align:left;padding:12px 13px;font-size:12px;letter-spacing:.2px}
+    td{padding:12px 13px;border-bottom:1px solid #e8eef3;vertical-align:top}
+    tbody tr:nth-child(even){background:#f7fafc}
+    tbody tr:last-child td{border-bottom:0}
+    .tag{display:inline-block;background:var(--blue2);color:#14558b;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .unit-card{padding:20px;border-top:4px solid var(--blue)}
+    .unit-card:nth-child(2){border-top-color:#26966c}
+    .unit-card:nth-child(3){border-top-color:#d18a20}
+    .unit-card:nth-child(4){border-top-color:#7656a8}
+    .unit-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .unit-card p{color:var(--muted);font-size:13px}
+    .resource-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .resource-links a{border:1px dashed #8da2b5;border-radius:8px;padding:7px 10px;text-decoration:none;font-size:12px;font-weight:700;color:var(--navy)}
+    .resource-links a:hover{background:var(--blue2);border-color:var(--blue)}
+    .assignment{padding:19px}
+    .assignment .number{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.8px}
+    .assignment p{margin:8px 0;color:var(--muted);font-size:14px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-card{padding:22px}
+    .contact-row{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #edf1f4;font-size:14px}
+    .contact-row:last-child{border:0}
+    .placeholder{color:#9a5b00;background:#fff4d8;border:1px dashed #e4b95d;border-radius:5px;padding:1px 5px;font-size:12px}
+    .callout{background:#eaf3fb;border:1px solid #cbdff0;border-radius:12px;padding:16px 18px;color:#244b6a}
+    .footer{background:var(--navy);color:#d9e5ef;padding:25px 22px;text-align:center;font-size:12px}
+    .footer strong{color:#fff}
+    .small{font-size:12px;color:var(--muted)}
+    .pill-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+    .pill{border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 12px;font-size:12px}
+    .pill.active{background:var(--navy);border-color:var(--navy);color:#fff}
+    .hidden{display:none!important}
+    :focus-visible{outline:3px solid #e5a000;outline-offset:3px}
+    @media(max-width:850px){
+      .navwrap{align-items:flex-start;padding-top:13px;padding-bottom:13px}
+      .menu-btn{display:block}
+      nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--navy);padding:10px 18px 16px;box-shadow:0 8px 15px #0002}
+      nav.open{display:flex;flex-direction:column;align-items:stretch}
+      nav a{padding:10px 12px}
+      .intro-grid,.two-col,.contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .hero{padding:42px 18px 34px}
+      .container{padding:0 16px}
+      section{padding:42px 0}
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:1fr}
+      .tagline{font-size:16px}
+      h2{font-size:25px}
+      .panel{padding:18px}
+      .contact-row{grid-template-columns:90px 1fr}
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="navwrap">
+    <a class="brand" href="#home" aria-label="IoT course home">
+      <span class="brandmark">IoT</span><span>Electronics Department</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#overview">Overview</a><a href="#outcomes">Outcomes</a>
+      <a href="#schedule">Weekly Schedule</a><a href="#resources">Resources</a>
+      <a href="#assignments">Assignments</a><a href="#assessment">Assessment</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">Electronics Department · Digital Course Website</div>
+    <h1>Internet of Things<br>(IoT)</h1>
+    <p class="tagline">Connect devices, collect data, communicate intelligently and build real-world IoT applications.</p>
+    <div class="chips">
+      <span class="chip">Programme: B.Sc. Electronics</span>
+      <span class="chip">Semester: [ADD SEMESTER]</span>
+      <span class="chip">Course code: [ADD COURSE CODE]</span>
+      <span class="chip">Academic year: [ADD YEAR]</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn primary" href="#schedule">Explore weekly schedule</a>
+      <a class="btn secondary" href="#resources">Learning resources</a>
+    </div>
+    <div class="stats" aria-label="Course summary">
+      <div class="stat"><strong>4</strong><span>Units</span></div>
+      <div class="stat"><strong>4</strong><span>Course outcomes</span></div>
+      <div class="stat"><strong>38</strong><span>Lectures</span></div>
+      <div class="stat"><strong>4</strong><span>Assignments</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="intro-grid">
+    <article class="panel">
+      <div class="faculty-placeholder">
+        <div class="avatar" aria-hidden="true">ED</div>
+        <div><strong>[ADD FACULTY NAME]</strong><br><span class="muted">[ADD DESIGNATION] · Electronics Department</span></div>
+      </div>
+      <h3>About the course</h3>
+      <p class="muted">This course introduces the concepts, components and technologies used to design Internet of Things systems. Students explore IoT architecture, sensors and actuators, wireless communication, IoT protocols, cloud platforms and practical applications.</p>
+      <p class="small"><strong>Institution:</strong> [ADD COLLEGE / UNIVERSITY NAME], Kolhapur, Maharashtra</p>
+    </article>
+    <article class="panel">
+      <h3>Course announcements</h3>
+      <div class="notice"><strong>Course information</strong><br><span class="muted">Check this section regularly for lecture updates, practical schedules and assignment announcements.</span></div>
+      <div class="notice"><strong>Learning resources</strong><br><span class="muted">Unit-wise notes, presentations, videos and practical resources will be added as the course progresses.</span></div>
+      <p class="small">Last updated: <span id="lastUpdated">[ADD DATE]</span></p>
+    </article>
+  </div>
+</div>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Course information</div><h2>Course Overview</h2><p>Key information about the course structure and the knowledge areas covered during the semester.</p></div>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th style="width:25%">Programme</th><td>B.Sc. Electronics</td><th style="width:20%">Department</th><td>Electronics</td></tr>
+          <tr><th>Course title</th><td>Internet of Things (IoT)</td><th>Semester</th><td>[ADD SEMESTER]</td></tr>
+          <tr><th>Course code</th><td>[ADD COURSE CODE]</td><th>Academic year</th><td>[ADD ACADEMIC YEAR]</td></tr>
+          <tr><th>Faculty</th><td>[ADD FACULTY NAME]</td><th>Lecture count</th><td>38 lectures</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:18px" class="callout"><strong>Course structure:</strong> Unit I – IoT Introduction &amp; Concepts; Unit II – Sensors &amp; Actuators; Unit III – Wireless Technologies &amp; IoT Protocols; Unit IV – Cloud Platforms &amp; Applications.</div>
+  </div>
+</section>
+
+<section class="alt" id="outcomes">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Outcome-based education</div><h2>Course Outcomes</h2><p>Students are expected to achieve the following outcomes after completing the course. Replace the placeholders with the approved CO statements and Bloom levels.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>CO</th><th>Course outcome statement</th><th>Bloom level</th><th>Mapped unit</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag">CO1</span></td><td>[ADD APPROVED CO1 STATEMENT – IoT Introduction &amp; Concepts]</td><td>[ADD LEVEL]</td><td>Unit I</td></tr>
+          <tr><td><span class="tag">CO2</span></td><td>[ADD APPROVED CO2 STATEMENT – Sensors &amp; Actuators]</td><td>[ADD LEVEL]</td><td>Unit II</td></tr>
+          <tr><td><span class="tag">CO3</span></td><td>[ADD APPROVED CO3 STATEMENT – Wireless Technologies &amp; IoT Protocols]</td><td>[ADD LEVEL]</td><td>Unit III</td></tr>
+          <tr><td><span class="tag">CO4</span></td><td>[ADD APPROVED CO4 STATEMENT – Cloud Platforms &amp; Applications]</td><td>[ADD LEVEL]</td><td>Unit IV</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Note: Add the approved CO–PO/PSO mapping matrix here if required by the department.</p>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Teaching and learning plan</div><h2>Weekly Schedule</h2><p>The course contains 38 lectures across four units. Add the actual calendar dates and distribute the lecture topics according to the approved timetable.</p></div>
+    <div class="pill-row" aria-label="Filter schedule by unit">
+      <button class="pill active" data-filter="all">All units</button>
+      <button class="pill" data-filter="I">Unit I</button>
+      <button class="pill" data-filter="II">Unit II</button>
+      <button class="pill" data-filter="III">Unit III</button>
+      <button class="pill" data-filter="IV">Unit IV</button>
+    </div>
+    <div class="table-wrap">
+      <table id="scheduleTable">
+        <thead><tr><th>Week</th><th>Unit / lecture range</th><th>Topic</th><th>Mapped CO</th><th>Teaching-learning activity</th></tr></thead>
+        <tbody>
+          <tr data-unit="I"><td>[ADD WEEK / DATE]</td><td>Unit I · L1–L9<br><span class="tag">9 lectures</span></td><td>IoT Introduction &amp; Concepts</td><td>CO1</td><td>Lecture, discussion, IoT architecture diagram and case study.</td></tr>
+          <tr data-unit="II"><td>[ADD WEEK / DATE]</td><td>Unit II · L10–L18<br><span class="tag">9 lectures</span></td><td>Sensors &amp; Actuators</td><td>CO2</td><td>Demonstration, datasheet study, sensor testing and calibration activity.</td></tr>
+          <tr data-unit="III"><td>[ADD WEEK / DATE]</td><td>Unit III · L19–L28<br><span class="tag">10 lectures</span></td><td>Wireless Technologies &amp; IoT Protocols</td><td>CO3</td><td>Protocol comparison, network topology exercise and ESP32/NodeMCU demonstration.</td></tr>
+          <tr data-unit="IV"><td>[ADD WEEK / DATE]</td><td>Unit IV · L29–L38<br><span class="tag">10 lectures</span></td><td>Cloud Platforms &amp; Applications</td><td>CO4</td><td>Cloud platform demonstration, dashboard activity and application design.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The table currently presents the unit-wise lecture blocks as a planning template, not a dated week-by-week timetable.</p>
+  </div>
+</section>
+
+<section class="alt" id="resources">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Study materials</div><h2>Learning Resources</h2><p>Access unit-wise learning materials. Replace each “Add resource” link with the relevant GitHub file path, institutional LMS link or trusted learning resource.</p></div>
+    <div class="grid">
+      <article class="card unit-card">
+        <div class="unit-top"><h3>Unit I: IoT Introduction &amp; Concepts</h3><span class="tag">CO1</span></div>
+        <p>IoT fundamentals, architecture, physical and logical design, enabling technologies, IoT stack and applications.</p>
+        <div class="resource-links"><a href="#" aria-label="Add Unit 1 notes link">Notes · ADD LINK</a><a href="#" aria-label="Add Unit 1 presentation link">PPT · ADD LINK</a><a href="#" aria-label="Add Unit 1 video link">Video · ADD LINK</a><a href="#" aria-label="Add Unit 1 quiz link">Quiz · ADD LINK</a></div>
+      </article>
+      <article class="card unit-card">
+        <div class="unit-top"><h3>Unit II: Sensors &amp; Actuators</h3><span class="tag">CO2</span></div>
+        <p>Sensor fundamentals, sensor characteristics, calibration, sensor interfacing and actuator types and applications.</p>
+        <div class="resource-links"><a href="#" aria-label="Add Unit 2 notes link">Notes · ADD LINK</a><a href="#" aria-label="Add Unit 2 presentation link">PPT · ADD LINK</a><a href="#" aria-label="Add Unit 2 video link">Video · ADD LINK</a><a href="#" aria-label="Add Unit 2 quiz link">Quiz · ADD LINK</a></div>
+      </article>
+      <article class="card unit-card">
+        <div class="unit-top"><h3>Unit III: Wireless Technologies &amp; IoT Protocols</h3><span class="tag">CO3</span></div>
+        <p>Wireless communication technologies, IoT connectivity, MQTT, CoAP, HTTP/HTTPS and 6LoWPAN.</p>
+        <div class="resource-links"><a href="#" aria-label="Add Unit 3 notes link">Notes · ADD LINK</a><a href="#" aria-label="Add Unit 3 presentation link">PPT · ADD LINK</a><a href="#" aria-label="Add Unit 3 video link">Video · ADD LINK</a><a href="#" aria-label="Add Unit 3 quiz link">Quiz · ADD LINK</a></div>
+      </article>
+      <article class="card unit-card">
+        <div class="unit-top"><h3>Unit IV: Cloud Platforms &amp; Applications</h3><span class="tag">CO4</span></div>
+        <p>IoT cloud platforms, data logging, telemetry, dashboards and applications in home automation and smart cities.</p>
+        <div class="resource-links"><a href="#" aria-label="Add Unit 4 notes link">Notes · ADD LINK</a><a href="#" aria-label="Add Unit 4 presentation link">PPT · ADD LINK</a><a href="#" aria-label="Add Unit 4 video link">Video · ADD LINK</a><a href="#" aria-label="Add Unit 4 quiz link">Quiz · ADD LINK</a></div>
+      </article>
+    </div>
+    <div class="callout" style="margin-top:18px"><strong>Suggested practical resources:</strong> Arduino / ESP8266 / ESP32 programs, sensor datasheets, ThingSpeak and Blynk tutorials, IoT practical manual and project documentation. Add links only after verifying that the files are available to students.</div>
+  </div>
+</section>
+
+<section id="assignments">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Unit-end learning activities</div><h2>Closing Assignments</h2><p>Each assignment is intended to consolidate the learning of its corresponding unit and encourage application of concepts.</p></div>
+    <div class="grid">
+      <article class="card assignment"><div class="number">Assignment 01 · Unit I · CO1</div><h3>IoT Architecture and Design</h3><p>Prepare an IoT architecture diagram, compare physical and logical design, and map the IoT domain stack.</p><p><strong>Submission date:</strong> <span class="placeholder">[ADD DATE]</span></p><p><strong>Submission link:</strong> <span class="placeholder">[ADD LINK]</span></p></article>
+      <article class="card assignment"><div class="number">Assignment 02 · Unit II · CO2</div><h3>Sensor Datasheet Evaluation</h3><p>Evaluate a sensor datasheet, prepare a calibration/characteristics table, and provide a brief actuator pairing.</p><p><strong>Submission date:</strong> <span class="placeholder">[ADD DATE]</span></p><p><strong>Submission link:</strong> <span class="placeholder">[ADD LINK]</span></p></article>
+      <article class="card assignment"><div class="number">Assignment 03 · Unit III · CO3</div><h3>IoT Protocol Comparison</h3><p>Prepare a protocol trade-off matrix comparing MQTT, CoAP, HTTP/HTTPS and 6LoWPAN, and draw an ESP32/NodeMCU topology.</p><p><strong>Submission date:</strong> <span class="placeholder">[ADD DATE]</span></p><p><strong>Submission link:</strong> <span class="placeholder">[ADD LINK]</span></p></article>
+      <article class="card assignment"><div class="number">Assignment 04 · Unit IV · CO4</div><h3>Cloud Dashboard Architecture</h3><p>Design an end-to-end dashboard and telemetry architecture for a Home Automation or Smart Cities application.</p><p><strong>Submission date:</strong> <span class="placeholder">[ADD DATE]</span></p><p><strong>Submission link:</strong> <span class="placeholder">[ADD LINK]</span></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="assessment">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Evaluation framework</div><h2>Assessment Plan</h2><p>Use this section to communicate the assessment components, their contribution and the course outcomes assessed. Enter the official weightages prescribed by your institution.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Assessment component</th><th>Coverage / description</th><th>Mapped CO</th><th>Weightage</th></tr></thead>
+        <tbody>
+          <tr><td>Unit-wise assignments</td><td>Four closing assignments, one for each unit</td><td>CO1–CO4</td><td><span class="placeholder">[ADD %]</span></td></tr>
+          <tr><td>Internal tests / quizzes</td><td>Tests and short quizzes as per the academic calendar</td><td>[ADD CO]</td><td><span class="placeholder">[ADD %]</span></td></tr>
+          <tr><td>Practical / laboratory work</td><td>Experiments, records, demonstrations and viva, if applicable</td><td>[ADD CO]</td><td><span class="placeholder">[ADD %]</span></td></tr>
+          <tr><td>End-semester examination</td><td>Evaluation according to the approved examination scheme</td><td>CO1–CO4</td><td><span class="placeholder">[ADD %]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two-col" style="margin-top:18px">
+      <div class="panel"><h3>Assignment evaluation criteria</h3><ul><li>Conceptual accuracy and relevance</li><li>Technical correctness of diagrams and explanations</li><li>Application of concepts and problem-solving</li><li>Presentation, documentation and timely submission</li></ul></div>
+      <div class="panel"><h3>Assessment dates</h3><p class="muted">Add the confirmed dates for internal tests, assignment submissions, practical examinations and end-semester examinations.</p><p><strong>Academic calendar:</strong> <span class="placeholder">[ADD LINK]</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head"><div class="kicker">Get in touch</div><h2>Contact Information</h2><p>Students may use the official communication channels below for course-related queries.</p></div>
+    <div class="contact-grid">
+      <article class="card contact-card">
+        <h3>Faculty contact</h3>
+        <div class="contact-row"><strong>Faculty</strong><span>[ADD FACULTY NAME]</span></div>
+        <div class="contact-row"><strong>Designation</strong><span>[ADD DESIGNATION]</span></div>
+        <div class="contact-row"><strong>Department</strong><span>Electronics</span></div>
+        <div class="contact-row"><strong>Institution</strong><span>[ADD COLLEGE NAME]</span></div>
+        <div class="contact-row"><strong>Email</strong><span><a href="mailto:ADD_OFFICIAL_EMAIL">[ADD OFFICIAL EMAIL]</a></span></div>
+        <div class="contact-row"><strong>Office hours</strong><span>[ADD DAYS AND TIME]</span></div>
+      </article>
+      <article class="card contact-card">
+        <h3>Before contacting the faculty</h3>
+        <ul>
+          <li>Mention the course title and unit in your message.</li>
+          <li>For practical queries, include the experiment number and a brief description of the issue.</li>
+          <li>Attach relevant screenshots or error messages when necessary.</li>
+          <li>Use your institutional email wherever possible.</li>
+        </ul>
+        <p><strong>LMS / course platform:</strong> <span class="placeholder">[ADD LMS LINK]</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <strong>Internet of Things (IoT) · Electronics Department</strong><br>
+  [ADD COLLEGE / UNIVERSITY NAME] · Kolhapur, Maharashtra<br>
+  © <span id="year"></span> [ADD FACULTY NAME] · Course website hosted using GitHub Pages
+</footer>
+
+<script>
+  // Mobile navigation
+  const menuBtn = document.getElementById('menuBtn');
+  const mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  });
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open navigation menu');
+    });
+  });
+
+  // Unit filter for the schedule table
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      document.querySelectorAll('#scheduleTable tbody tr').forEach(row => {
+        row.classList.toggle('hidden', filter !== 'all' && row.dataset.unit !== filter);
+      });
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
