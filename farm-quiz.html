@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Save the Farm — IoT Gamified Quiz</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; background: #f4f7f5; color: #1b2a22; }
+    .card { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+    .meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .95rem; margin-bottom: 1rem; }
+    .opts { display: grid; gap: .6rem; margin: 1rem 0; }
+    button { padding: .75rem 1rem; border-radius: 8px; border: 1px solid #cbd5cf; background: #fff; text-align: left; font-size: 1rem; cursor: pointer; }
+    button:hover:not(:disabled) { background: #e8f3ec; border-color: #2f7d57; }
+    .primary { background: #2f7d57; color: #fff; border-color: #2f7d57; text-align: center; font-weight: 600; }
+    .feedback { margin-top: .75rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Save the Farm — Smart Irrigation Quiz</h1>
+    <div class="meta">
+      <span id="hud-q">Question 1 / 10</span>
+      <span id="hud-level">Level 1 (10 drops)</span>
+      <span id="hud-timer">30s</span>
+      <span id="hud-drops">Drops: 0</span>
+    </div>
+    <div id="stage"></div>
+  </div>
+  <script>
+    const QUIZ = [
+      { level: 1, drops: 10, co: "CO1", q: "Which component measures the water content of soil?", opts: ["Relay", "Soil moisture sensor", "LDR", "Buzzer"], ans: 1 },
+      { level: 1, drops: 10, co: "CO1", q: "In this system, the water pump and its relay act as the:", opts: ["Sensing unit", "Cloud layer", "Actuation unit", "Power source"], ans: 2 },
+      { level: 1, drops: 10, co: "CO1", q: "Which IoT layer carries sensor data to the server?", opts: ["Network layer", "Perception layer", "Application layer", "Business layer"], ans: 0 },
+      { level: 2, drops: 20, co: "CO2", q: "Why is a capacitive moisture sensor preferred over a resistive one?", opts: ["It needs no power", "It corrodes less", "It measures rainfall", "It needs no calibration"], ans: 1 },
+      { level: 2, drops: 20, co: "CO2", q: "When Wi-Fi is active on an ESP32, an analog moisture sensor should be connected to:", opts: ["An ADC1 pin", "An ADC2 pin", "The 5 V pin", "The enable pin"], ans: 0 },
+      { level: 2, drops: 20, co: "CO2", q: "Which technology best links low-power sensor nodes spread over a large farm?", opts: ["Bluetooth Classic", "LoRa", "NFC", "USB"], ans: 1 },
+      { level: 2, drops: 20, co: "CO3", q: "Which lightweight publish/subscribe protocol suits sending sensor readings?", opts: ["FTP", "SMTP", "MQTT", "Telnet"], ans: 2 },
+      { level: 3, drops: 30, co: "CO3", q: "The pump starts below 30% moisture and stops above 45%. Why use two thresholds?", opts: ["To increase pump speed", "To avoid rapid on-off switching", "To save cloud storage", "To remove the need for sensors"], ans: 1 },
+      { level: 3, drops: 30, co: "CO4", q: "The internet fails during a hot afternoon. What is the best design response?", opts: ["Keep the pump on", "Shut down the system", "Wait for the cloud", "Run the threshold logic locally on the controller"], ans: 3 },
+      { level: 3, drops: 30, co: "CO4", q: "A moisture sensor gives an impossible value. The system should:", opts: ["Flag a fault, stop automatic watering in that zone and alert the farmer", "Run the pump continuously", "Treat the value as correct", "Delete all past data"], ans: 0 }
+    ];
+    let idx = 0, drops = 0, left = 30, timer = null;
+    const stage = document.getElementById("stage");
+    function render() {
+      clearInterval(timer);
+      if (idx >= QUIZ.length) {
+        const title = drops >= 160 ? "Water Champion" : "Field Trainee";
+        stage.innerHTML = `<h2>Finished! Total: ${drops} water drops</h2><p>Rank: <strong>${title}</strong></p><button class="primary" onclick="location.reload()">Play Again</button>`;
+        return;
+      }
+      const item = QUIZ[idx];
+      left = 30;
+      document.getElementById("hud-q").textContent = `Question ${idx + 1} / ${QUIZ.length}`;
+      document.getElementById("hud-level").textContent = `Level ${item.level} (${item.drops} drops) · ${item.co}`;
+      document.getElementById("hud-timer").textContent = `${left}s`;
+      document.getElementById("hud-drops").textContent = `Drops: ${drops}`;
+      stage.innerHTML = `<h2>${item.q}</h2><div class="opts">${item.opts.map((o, i) => `<button onclick="pick(${i})">${String.fromCharCode(65 + i)}) ${o}</button>`).join("")}</div><div class="feedback" id="fb"></div>`;
+      timer = setInterval(() => { left--; document.getElementById("hud-timer").textContent = `${left}s`; if (left <= 0) pick(-1); }, 1000);
+    }
+    window.pick = (choice) => {
+      clearInterval(timer);
+      const item = QUIZ[idx];
+      stage.querySelectorAll(".opts button").forEach(b => b.disabled = true);
+      const fb = document.getElementById("fb");
+      if (choice === item.ans) {
+        const bonus = left >= 20 ? 5 : 0;
+        drops += item.drops + bonus;
+        fb.textContent = `Correct! +${item.drops} drops${bonus ? " (+5 speed bonus)" : ""}.`;
+      } else {
+        fb.textContent = `Incorrect. Answer: ${String.fromCharCode(65 + item.ans)}) ${item.opts[item.ans]}.`;
+      }
+      idx++;
+      setTimeout(render, 1400);
+    };
+    render();
+  </script>
+</body>
+</html>
