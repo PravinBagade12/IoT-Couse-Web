@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Gate Virtual Lab (With Gate Symbols)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --card: #0b1220;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .app { max-width: 1020px; margin: 0 auto; display: grid; gap: 16px; }
+    .header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    select, button { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; cursor: pointer; }
+    .schematic-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; overflow-x: auto; }
+    svg.schematic { width: 100%; max-width: 940px; min-width: 640px; height: auto; display: block; margin: 0 auto; }
+    .wire { stroke: #64748b; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.15s; }
+    .wire.high { stroke: #38bdf8; }
+    .gate-body { fill: #1e293b; stroke: #e2e8f0; stroke-width: 3; stroke-linejoin: round; }
+    .gate-bubble { fill: #0b1220; stroke: #e2e8f0; stroke-width: 3; }
+    .sw-btn { cursor: pointer; }
+    .sw-track { fill: #334155; stroke: #94a3b8; stroke-width: 2; }
+    .sw-track.on { fill: #0284c7; stroke: #38bdf8; }
+    .sw-knob { fill: #ffffff; transition: cx 0.15s; }
+    .pin-text { fill: #e2e8f0; font-size: 13px; font-weight: 700; }
+    .sub-text { fill: #94a3b8; font-size: 11px; }
+    .led-housing { stroke: #94a3b8; stroke-width: 3; }
+    .note { margin-top: 10px; font-size: 0.9rem; color: var(--warn); min-height: 1.3em; }
+    .badge { font-size: 0.82rem; padding: 4px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: center; }
+    th { background: var(--card); }
+    tr.active { outline: 2px solid var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .checked { color: var(--ok); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .actions button { flex: 1 1 200px; }
+    .primary { background: #0369a1; border-color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>Logic Gate Truth-Table Virtual Lab</h1>
+        <div class="sub">Click Switch A / Switch B directly on the gate schematic to feed inputs and observe the LED output.</div>
+      </div>
+      <div class="badge" id="progressBadge">Verified: 0 / 4</div>
+    </div>
+
+    <div class="panel">
+      <div class="controls">
+        <div>
+          <label for="gateSelect">Logic Gate</label>
+          <select id="gateSelect">
+            <option value="AND">AND</option>
+            <option value="OR">OR</option>
+            <option value="NOT">NOT</option>
+            <option value="NAND">NAND</option>
+            <option value="NOR">NOR</option>
+            <option value="XOR">EX-OR</option>
+          </select>
+        </div>
+        <div>
+          <label for="vccSelect">Battery Voltage (Vcc)</label>
+          <select id="vccSelect">
+            <option value="3.3">3.3 V DC</option>
+            <option value="5" selected>5.0 V DC</option>
+            <option value="9">9.0 V DC</option>
+          </select>
+        </div>
+        <div>
+          <label for="ledColorSelect">Output LED</label>
+          <select id="ledColorSelect">
+            <option value="#ef4444" data-vf="2.0">Red (Vf ≈ 2.0 V)</option>
+            <option value="#22c55e" data-vf="2.2" selected>Green (Vf ≈ 2.2 V)</option>
+            <option value="#3b82f6" data-vf="3.2">Blue (Vf ≈ 3.2 V)</option>
+            <option value="#eab308" data-vf="2.1">Amber (Vf ≈ 2.1 V)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="schematic-wrap">
+        <svg class="schematic" viewBox="0 0 940 300" role="img" aria-label="Interactive logic gate schematic with switches and LED">
+          <defs>
+            <filter id="ledGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Input A Switch + Wire -->
+          <g class="sw-btn" id="swAGroup" tabindex="0" role="button" aria-label="Toggle Input A">
+            <text x="115" y="68" text-anchor="middle" class="pin-text">INPUT A</text>
+            <rect id="swATrack" x="75" y="80" width="80" height="36" rx="18" class="sw-track" />
+            <circle id="swAKnob" cx="93" cy="98" r="13" class="sw-knob" />
+            <text id="lblA" x="115" y="138" text-anchor="middle" class="sub-text">0 (0.0 V)</text>
+          </g>
+          <path id="wireA" class="wire" d="M 155 98 L 320 98" />
+
+          <!-- Input B Switch + Wire (hidden for NOT) -->
+          <g class="sw-btn" id="swBGroup" tabindex="0" role="button" aria-label="Toggle Input B">
+            <text x="115" y="192" text-anchor="middle" class="pin-text">INPUT B</text>
+            <rect id="swBTrack" x="75" y="204" width="80" height="36" rx="18" class="sw-track" />
+            <circle id="swBKnob" cx="93" cy="222" r="13" class="sw-knob" />
+            <text id="lblB" x="115" y="262" text-anchor="middle" class="sub-text">0 (0.0 V)</text>
+          </g>
+          <path id="wireB" class="wire" d="M 155 222 L 320 222" />
+
+          <!-- Gate Symbol Container -->
+          <g id="gateSymbol"></g>
+          <text id="gateTitle" x="455" y="282" text-anchor="middle" class="pin-text">AND GATE</text>
+
+          <!-- Output Wire + LED -->
+          <path id="wireY" class="wire" d="M 595 160 L 750 160" />
+          <text x="672" y="142" text-anchor="middle" class="pin-text" id="lblYTop">Y = 0</text>
+          <text x="672" y="182" text-anchor="middle" class="sub-text" id="lblYVolt">0.0 V</text>
+
+          <g id="ledGroup">
+            <text x="815" y="86" text-anchor="middle" class="pin-text">OUTPUT LED</text>
+            <circle id="ledGlowCircle" cx="815" cy="160" r="38" fill="#22c55e" opacity="0" filter="url(#ledGlow)" />
+            <circle id="ledBulb" cx="815" cy="160" r="32" fill="#1e293b" class="led-housing" />
+            <text id="ledStateText" x="815" y="218" text-anchor="middle" class="pin-text">OFF</text>
+            <text id="ledVfText" x="815" y="238" text-anchor="middle" class="sub-text">Vf ≈ 2.2 V</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="note" id="statusNote"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="recordBtn">Log Current Row as Verified</button>
+        <button type="button" id="resetBtn">Reset Verification</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr id="tableHead"></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const state = { gate: "AND", vcc: 5, a: 0, b: 0, verified: new Set() };
+
+    const gateSelect = document.getElementById("gateSelect");
+    const vccSelect = document.getElementById("vccSelect");
+    const ledColorSelect = document.getElementById("ledColorSelect");
+    const gateSymbol = document.getElementById("gateSymbol");
+    const gateTitle = document.getElementById("gateTitle");
+    const swAGroup = document.getElementById("swAGroup");
+    const swBGroup = document.getElementById("swBGroup");
+    const wireA = document.getElementById("wireA");
+    const wireB = document.getElementById("wireB");
+    const wireY = document.getElementById("wireY");
+    const statusNote = document.getElementById("statusNote");
+    const progressBadge = document.getElementById("progressBadge");
+    const tableHead = document.getElementById("tableHead");
+    const tableBody = document.getElementById("tableBody");
+
+    function evalGate(gate, a, b) {
+      switch (gate) {
+        case "AND": return a & b;
+        case "OR": return a | b;
+        case "NOT": return a ? 0 : 1;
+        case "NAND": return (a & b) ? 0 : 1;
+        case "NOR": return (a | b) ? 0 : 1;
+        case "XOR": return a ^ b;
+      }
+    }
+
+    function rowsForGate(gate) {
+      return gate === "NOT" ? [[0], [1]] : [[0, 0], [0, 1], [1, 0], [1, 1]];
+    }
+
+    function renderGateSymbol(gate) {
+      if (gate === "NOT") {
+        wireA.setAttribute("d", "M 155 98 L 285 98 L 285 160 L 385 160");
+        wireB.style.display = "none";
+        swBGroup.style.display = "none";
+        gateSymbol.innerHTML = `
+          <polygon class="gate-body" points="385,112 385,208 530,160" />
+          <circle class="gate-bubble" cx="542" cy="160" r="11" />
+        `;
+        wireY.setAttribute("d", "M 553 160 L 783 160");
+        gateTitle.textContent = "NOT GATE (INVERTER)";
+        return;
+      }
+
+      wireA.setAttribute("d", "M 155 98 L 320 98 L 320 124 L 385 124");
+      wireB.setAttribute("d", "M 155 222 L 320 222 L 320 196 L 385 196");
+      wireB.style.display = "";
+      swBGroup.style.display = "";
+      wireY.setAttribute("d", "M 595 160 L 783 160");
+
+      if (gate === "AND" || gate === "NAND") {
+        const bubble = gate === "NAND" ? `<circle class="gate-bubble" cx="556" cy="160" r="11" />` : "";
+        gateSymbol.innerHTML = `
+          <path class="gate-body" d="M 385 104 L 485 104 A 56 56 0 0 1 485 216 L 385 216 Z" />
+          ${bubble}
+        `;
+        gateTitle.textContent = gate === "AND" ? "AND GATE" : "NAND GATE";
+        return;
+      }
+
+      const xorArc = gate === "XOR"
+        ? `<path class="gate-body" style="fill:none" d="M 366 104 Q 416 160 366 216" />`
+        : "";
+      const bubble = gate === "NOR" ? `<circle class="gate-bubble" cx="561" cy="160" r="11" />` : "";
+      gateSymbol.innerHTML = `
+        ${xorArc}
+        <path class="gate-body" d="M 385 104 Q 445 160 385 216 Q 495 216 550 160 Q 495 104 385 104 Z" />
+        ${bubble}
+      `;
+      gateTitle.textContent = gate === "OR" ? "OR GATE" : gate === "NOR" ? "NOR GATE" : "EX-OR GATE";
+    }
+
+    function render() {
+      const isUnary = state.gate === "NOT";
+      renderGateSymbol(state.gate);
+
+      const vHigh = state.vcc.toFixed(1);
+      document.getElementById("swATrack").classList.toggle("on", Boolean(state.a));
+      document.getElementById("swAKnob").setAttribute("cx", state.a ? "137" : "93");
+      document.getElementById("lblA").textContent = `${state.a} (${state.a ? vHigh : "0.0"} V)`;
+      wireA.classList.toggle("high", Boolean(state.a));
+
+      document.getElementById("swBTrack").classList.toggle("on", Boolean(state.b));
+      document.getElementById("swBKnob").setAttribute("cx", state.b ? "137" : "93");
+      document.getElementById("lblB").textContent = `${state.b} (${state.b ? vHigh : "0.0"} V)`;
+      wireB.classList.toggle("high", Boolean(state.b));
+
+      const y = evalGate(state.gate, state.a, state.b);
+      const outV = y ? state.vcc : 0;
+      wireY.classList.toggle("high", Boolean(y));
+      document.getElementById("lblYTop").textContent = `Y = ${y}`;
+      document.getElementById("lblYVolt").textContent = `${outV.toFixed(1)} V`;
+
+      const opt = ledColorSelect.selectedOptions[0];
+      const color = opt.value;
+      const vf = parseFloat(opt.dataset.vf);
+      const ledBulb = document.getElementById("ledBulb");
+      const ledGlow = document.getElementById("ledGlowCircle");
+      const ledStateText = document.getElementById("ledStateText");
+      document.getElementById("ledVfText").textContent = `Vf ≈ ${vf.toFixed(1)} V`;
+
+      ledGlow.setAttribute("fill", color);
+      if (y && state.vcc >= vf) {
+        const opacity = Math.min(0.9, 0.45 + (state.vcc - vf) / 10);
+        ledBulb.setAttribute("fill", color);
+        ledGlow.setAttribute("opacity", opacity.toFixed(2));
+        ledStateText.textContent = "ON (HIGH)";
+        statusNote.textContent = `Output HIGH (${outV.toFixed(1)} V): LED ON (Vcc ${vHigh} V ≥ Vf ${vf.toFixed(1)} V).`;
+      } else if (y) {
+        ledBulb.setAttribute("fill", "#334155");
+        ledGlow.setAttribute("opacity", "0");
+        ledStateText.textContent = "DIM/OFF";
+        statusNote.textContent = `Logic Y = 1, but LED stays off because Vcc (${vHigh} V) is below Vf (${vf.toFixed(1)} V).`;
+      } else {
+        ledBulb.setAttribute("fill", "#1e293b");
+        ledGlow.setAttribute("opacity", "0");
+        ledStateText.textContent = "OFF (LOW)";
+        statusNote.textContent = "Output LOW (0.0 V): LED OFF.";
+      }
+
+      const rows = rowsForGate(state.gate);
+      tableHead.innerHTML = isUnary
+        ? "<th>A</th><th>Y</th><th>Status</th>"
+        : "<th>A</th><th>B</th><th>Y</th><th>Status</th>";
+
+      tableBody.innerHTML = rows.map((r) => {
+        const key = `${state.gate}:${r.join(",")}`;
+        const yRow = evalGate(state.gate, r[0], r[1] ?? 0);
+        const isCurrent = isUnary ? r[0] === state.a : (r[0] === state.a && r[1] === state.b);
+        const isDone = state.verified.has(key);
+        const cells = isUnary ? `<td>${r[0]}</td>` : `<td>${r[0]}</td><td>${r[1]}</td>`;
+        return `<tr class="${isCurrent ? "active" : ""}">${cells}<td>${yRow}</td><td class="${isDone ? "checked" : ""}">${isDone ? "Verified" : "Pending"}</td></tr>`;
+      }).join("");
+
+      const doneCount = rows.filter((r) => state.verified.has(`${state.gate}:${r.join(",")}`)).length;
+      progressBadge.textContent = `Verified: ${doneCount} / ${rows.length}`;
+    }
+
+    function toggleA() { state.a = state.a ? 0 : 1; render(); }
+    function toggleB() { state.b = state.b ? 0 : 1; render(); }
+
+    gateSelect.addEventListener("change", (e) => { state.gate = e.target.value; render(); });
+    vccSelect.addEventListener("change", (e) => { state.vcc = parseFloat(e.target.value); render(); });
+    ledColorSelect.addEventListener("change", render);
+    swAGroup.addEventListener("click", toggleA);
+    swBGroup.addEventListener("click", toggleB);
+    swAGroup.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleA(); } });
+    swBGroup.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleB(); } });
+
+    document.getElementById("recordBtn").addEventListener("click", () => {
+      const key = `${state.gate}:${state.gate === "NOT" ? state.a : `${state.a},${state.b}`}`;
+      state.verified.add(key);
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.verified.clear();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
