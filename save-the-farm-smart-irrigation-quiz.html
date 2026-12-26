@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save the Farm: Smart Irrigation Quiz</title>
+<style>
+:root{--bg:#071d1b;--panel:#102d28;--panel2:#163a32;--green:#75d69a;--lime:#c8f36a;--ink:#f3f8ef;--muted:#b7c9bd;--orange:#ffbf69;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#174b3d 0,#071d1b 42%,#061513 100%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+.app{width:min(900px,100%)}.brand{display:flex;align-items:center;gap:12px;margin:0 0 18px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--lime),var(--green));display:grid;place-items:center;color:#10251c;font-size:25px}.brand small{display:block;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:11px}.brand strong{font-size:18px}
+.card{background:linear-gradient(160deg,rgba(22,58,50,.97),rgba(12,39,34,.98));border:1px solid rgba(200,243,106,.17);border-radius:25px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 70px #0006}
+.eyebrow{color:var(--lime);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:12px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:14px 0}.hero p,.muted{color:var(--muted);line-height:1.65}.hero-art{font-size:58px;margin:15px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:13px;padding:14px 22px;font-weight:800;font-size:15px;cursor:pointer;background:var(--lime);color:#10251c;transition:.15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn.secondary{background:#254b40;color:var(--ink);border:1px solid #477264}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input[type=text]{width:100%;background:#08231e;color:var(--ink);border:1px solid #477264;border-radius:12px;padding:14px;font-size:16px;margin:8px 0 20px;outline:none}input:focus{border-color:var(--lime)}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.pill{background:#24483d;border:1px solid #416b5a;color:#d9eddf;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:750}.timer{font-variant-numeric:tabular-nums;color:var(--lime);font-size:20px}.timer.warning{color:var(--red)}.progress{height:8px;background:#09221d;border-radius:99px;overflow:hidden;margin:12px 0 25px}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--green),var(--lime));width:0;transition:width .25s}
+.qtitle{font-size:clamp(21px,3.4vw,30px);line-height:1.35;margin:12px 0 22px}.options{display:grid;gap:12px}.option{display:flex;gap:13px;align-items:center;text-align:left;width:100%;border:1px solid #3c6658;background:#0b2822;color:var(--ink);padding:15px 16px;border-radius:14px;font-size:16px;cursor:pointer}.option:hover:not(:disabled){border-color:var(--lime);background:#173c30}.letter{flex:0 0 32px;height:32px;border-radius:10px;background:#24483d;display:grid;place-items:center;color:var(--lime);font-weight:900}.option.selected{border-color:var(--lime);background:#234a36}.option.correct{border-color:var(--green);background:#174a32}.option.wrong{border-color:var(--red);background:#4a2828}.feedback{margin-top:16px;padding:13px 15px;border-radius:12px;background:#09251f;color:var(--muted);min-height:48px}
+.namefield{max-width:480px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat{background:#09251f;padding:16px;border-radius:14px;text-align:center}.stat b{display:block;font-size:27px;color:var(--lime)}.stat small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #315548}th{color:var(--lime);font-size:12px;text-transform:uppercase;letter-spacing:.08em}td:last-child,th:last-child{text-align:right}.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:18px}.checkpoint{font-size:45px;margin:8px 0}.footer{text-align:center;color:#8fa99a;font-size:12px;margin:15px}
+@media(max-width:520px){body{padding:12px}.card{border-radius:19px}.statgrid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.topline{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="brand"><div class="logo">🌱</div><div><small>Graduate IoT Class</small><strong>Smart Agriculture Challenge</strong></div></div>
+  <section id="start" class="card hero">
+    <div class="eyebrow">10-question quiz competition</div>
+    <div class="hero-art">🚜 💧 🌾</div>
+    <h1>Save the Farm:<br><span style="color:var(--lime)">Smart Irrigation Quiz</span></h1>
+    <p>Test your knowledge of IoT-based smart irrigation. Answer each question before the 30-second timer runs out and earn points for your team.</p>
+    <div class="namefield"><label for="playerName" class="eyebrow">Player / Team name</label><input id="playerName" type="text" maxlength="28" placeholder="Enter your name or team name"></div>
+    <div class="row"><span class="muted">10 questions · 30 seconds each · 1 point per correct answer</span><button class="btn" id="startBtn">Start quiz →</button></div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="topline"><span class="pill" id="qcount">QUESTION 1 / 10</span><span class="timer" id="timer">⏱ 30s</span></div>
+    <div class="progress"><span id="progress"></span></div>
+    <div class="eyebrow" id="level">LEVEL 1 · CO1</div>
+    <h2 class="qtitle" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback">Select the best answer.</div>
+    <div class="row" style="margin-top:20px"><span class="muted" id="scoreline">Score: 0</span><button class="btn" id="nextBtn" disabled>Next question →</button></div>
+  </section>
+
+  <section id="checkpoint" class="card hidden">
+    <div class="eyebrow">Competition checkpoint</div><div class="checkpoint">🏆</div>
+    <h1 id="checkpointTitle">Checkpoint reached!</h1>
+    <p class="muted" id="checkpointText"></p>
+    <div class="statgrid"><div class="stat"><b id="cpScore">0</b><small>Your score</small></div><div class="stat"><b id="cpDone">3/10</b><small>Questions completed</small></div><div class="stat"><b id="cpRate">0%</b><small>Accuracy</small></div></div>
+    <h3>Leaderboard</h3>
+    <table><thead><tr><th>Rank</th><th>Player / Team</th><th>Score</th></tr></thead><tbody id="leaderRows"></tbody></table>
+    <p class="note">This leaderboard is stored in this browser on this device. To combine scores from multiple students or devices into one live class leaderboard, connect a shared database or leaderboard service.</p>
+    <button class="btn" id="continueBtn">Continue quiz →</button>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div class="eyebrow">Challenge completed</div><div class="checkpoint">🌟</div>
+    <h1>Well played, <span id="finalName" style="color:var(--lime)"></span>!</h1>
+    <p class="muted">You have completed the Save the Farm: Smart Irrigation Quiz.</p>
+    <div class="statgrid"><div class="stat"><b id="finalScore">0/10</b><small>Final score</small></div><div class="stat"><b id="finalPercent">0%</b><small>Accuracy</small></div><div class="stat"><b id="finalTime">0</b><small>Correct answers</small></div></div>
+    <h3>Final leaderboard</h3><table><thead><tr><th>Rank</th><th>Player / Team</th><th>Score</th></tr></thead><tbody id="finalRows"></tbody></table>
+    <p class="note">Leaderboard entries are local to this browser. Scores from separate student devices are not automatically merged.</p>
+    <div class="row"><button class="btn secondary" id="restartBtn">Play again</button><button class="btn" id="printBtn">Print result</button></div>
+  </section>
+  <div class="footer">Learn · Innovate · Conserve Water</div>
+</main>
+<script>
+const questions = [
+ {tag:"L1 - CO1",q:"Which component measures the water content of soil?",o:["Relay","Soil moisture sensor","LDR","Buzzer"],a:1},
+ {tag:"L1 - CO1",q:"In this system, the water pump and its relay act as the:",o:["Sensing unit","Cloud layer","Actuation unit","Power source"],a:2},
+ {tag:"L1 - CO1",q:"Which IoT layer carries sensor data to the server?",o:["Network layer","Perception layer","Application layer","Business layer"],a:0},
+ {tag:"L2 - CO2",q:"Why is a capacitive moisture sensor preferred over a resistive one?",o:["It needs no power","It corrodes less","It measures rainfall","It needs no calibration"],a:1},
+ {tag:"L2 - CO2",q:"When Wi-Fi is active on an ESP32, an analog moisture sensor should be connected to:",o:["An ADC1 pin","An ADC2 pin","The 5 V pin","The enable pin"],a:0},
+ {tag:"L2 - CO2",q:"Which technology best links low-power sensor nodes spread over a large farm?",o:["Bluetooth Classic","LoRa","NFC","USB"],a:1},
+ {tag:"L2 - CO3",q:"Which lightweight publish/subscribe protocol suits sending sensor readings?",o:["FTP","SMTP","MQTT","Telnet"],a:2},
+ {tag:"L3 - CO3",q:"The pump starts below 30% moisture and stops above 45%. Why use two thresholds?",o:["To increase pump speed","To avoid rapid on-off switching","To save cloud storage","To remove the need for sensors"],a:1},
+ {tag:"L3 - CO4",q:"The internet fails during a hot afternoon. What is the best design response?",o:["Keep the pump on","Shut down the system","Wait for the cloud","Run the threshold logic locally on the controller"],a:3},
+ {tag:"L3 - CO4",q:"A moisture sensor gives an impossible value. The system should:",o:["Flag a fault, stop automatic watering in that zone and alert the farmer","Run the pump continuously","Treat the value as correct","Delete all past data"],a:0}
+];
+const $=id=>document.getElementById(id);
+let index=0,score=0,answered=false,seconds=30,clock=null,player="",answers=[];
+const labels=["A","B","C","D"];
+function show(id){["start","quiz","checkpoint","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(){player=$("playerName").value.trim()||"Guest";index=0;score=0;answers=[];show("quiz");renderQuestion()}
+function renderQuestion(){
+ answered=false;seconds=30;const q=questions[index];
+ $("qcount").textContent=`QUESTION ${index+1} / 10`; $("level").textContent=q.tag;
+ $("question").textContent=q.q;$("options").innerHTML="";$("feedback").textContent="Select the best answer.";
+ $("scoreline").textContent=`Score: ${score}`;$("nextBtn").disabled=true;
+ $("progress").style.width=`${index/questions.length*100}%`;
+ q.o.forEach((option,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${labels[i]}</span><span>${escapeHtml(option)}</span>`;b.addEventListener("click",()=>choose(i));$("options").appendChild(b)});
+ updateTimer();clearInterval(clock);clock=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){clearInterval(clock);choose(-1)}},1000);
+}
+function updateTimer(){$("timer").textContent=`⏱ ${seconds}s`;$("timer").classList.toggle("warning",seconds<=10)}
+function choose(choice){
+ if(answered)return;answered=true;clearInterval(clock);
+ const q=questions[index],correct=choice===q.a;if(correct)score++;
+ answers.push({choice,correct});[...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong");if(i===choice)b.classList.add("selected")});
+ $("feedback").textContent=choice===-1?`Time is up. Correct answer: ${labels[q.a]}. ${q.o[q.a]}`:correct?"Correct! Excellent work.":`Not quite. Correct answer: ${labels[q.a]}. ${q.o[q.a]}`;
+ $("scoreline").textContent=`Score: ${score}`;$("nextBtn").disabled=false;$("nextBtn").textContent=index===9?"View final result →":"Next question →";
+}
+function next(){
+ if(!answered)return;
+ const done=index+1;
+ if(done===3||done===7){showCheckpoint(done);return}
+ if(done===10){finish();return}
+ index++;renderQuestion();
+}
+function getBoard(){
+ let list=[];try{list=JSON.parse(localStorage.getItem("saveFarmLeaderboard")||"[]")}catch(e){}
+ const old=list.find(x=>x.name.toLowerCase()===player.toLowerCase());
+ if(old){old.score=Math.max(old.score,score);old.updated=Date.now()}else list.push({name:player,score,updated:Date.now()});
+ list.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));list=list.slice(0,10);
+ try{localStorage.setItem("saveFarmLeaderboard",JSON.stringify(list))}catch(e){}
+ return list;
+}
+function rows(target,list){$(target).innerHTML=list.length?list.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(x.name)}${x.name.toLowerCase()===player.toLowerCase()?" (you)":""}</td><td><strong>${x.score}/10</strong></td></tr>`).join(""):`<tr><td colspan="3">No entries yet</td></tr>`}
+function showCheckpoint(done){
+ clearInterval(clock);const board=getBoard();$("checkpointTitle").textContent=`Checkpoint ${done} of 10`;
+ $("checkpointText").textContent=`${player}, you have completed ${done} questions. Keep your focus and save every drop!`;
+ $("cpScore").textContent=score;$("cpDone").textContent=`${done}/10`;$("cpRate").textContent=`${Math.round(score/done*100)}%`;rows("leaderRows",board);
+ $("continueBtn").textContent=done===7?"Continue to final round →":"Continue to Question 4 →";show("checkpoint");
+ $("continueBtn").onclick=()=>{if(done===7){index=7;show("quiz");renderQuestion()}else{index=3;show("quiz");renderQuestion()}};
+}
+function finish(){
+ clearInterval(clock);getBoard();$("finalName").textContent=player;$("finalScore").textContent=`${score}/10`;
+ $("finalPercent").textContent=`${score*10}%`;$("finalTime").textContent=score;rows("finalRows",getBoard());$("progress").style.width="100%";show("result");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);
+$("restartBtn").addEventListener("click",()=>{clearInterval(clock);$("playerName").value=player;show("start")});
+$("printBtn").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>
