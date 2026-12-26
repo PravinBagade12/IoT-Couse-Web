@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IoT Quiz Tab — Save the Farm</title>
+  <title>IoT Basics Quiz Tab — GitHub Pages</title>
   <style>
     :root {
       --bg: #f4f7f5;
@@ -98,7 +98,7 @@
     </div>
 
     <div class="card" id="panel-quiz">
-      <h1>Save the Farm — Smart Irrigation Quiz</h1>
+      <h1>Internet of Things (IoT) Basics — Interactive Quiz</h1>
       <div class="meta">
         <span id="hud-q">Question 1 / 10</span>
         <span id="hud-level">Level 1 (10 drops) · CO1</span>
@@ -115,16 +115,16 @@
           <tr><th>Q#</th><th>Level</th><th>CO</th><th>Answer</th><th>Concept</th></tr>
         </thead>
         <tbody>
-          <tr><td>Q1</td><td>Level 1 (10)</td><td>CO1</td><td>B</td><td>Soil moisture sensor</td></tr>
-          <tr><td>Q2</td><td>Level 1 (10)</td><td>CO1</td><td>C</td><td>Actuation unit (relay + pump)</td></tr>
-          <tr><td>Q3</td><td>Level 1 (10)</td><td>CO1</td><td>A</td><td>Network layer</td></tr>
-          <tr><td>Q4</td><td>Level 2 (20)</td><td>CO2</td><td>B</td><td>Capacitive probe corrosion resistance</td></tr>
-          <tr><td>Q5</td><td>Level 2 (20)</td><td>CO2</td><td>A</td><td>ESP32 ADC1 with Wi-Fi active</td></tr>
-          <tr><td>Q6</td><td>Level 2 (20)</td><td>CO2</td><td>B</td><td>LoRa for wide-area low-power links</td></tr>
-          <tr><td>Q7</td><td>Level 2 (20)</td><td>CO3</td><td>C</td><td>MQTT publish/subscribe</td></tr>
-          <tr><td>Q8</td><td>Level 3 (30)</td><td>CO3</td><td>B</td><td>Dual-threshold hysteresis</td></tr>
-          <tr><td>Q9</td><td>Level 3 (30)</td><td>CO4</td><td>D</td><td>Local edge threshold execution</td></tr>
-          <tr><td>Q10</td><td>Level 3 (30)</td><td>CO4</td><td>A</td><td>Sensor fault flag &amp; lockout</td></tr>
+          <tr><td>Q1</td><td>Level 1 (10)</td><td>CO1</td><td>B</td><td>Definition of Internet of Things</td></tr>
+          <tr><td>Q2</td><td>Level 1 (10)</td><td>CO1</td><td>A</td><td>Perception / sensing layer</td></tr>
+          <tr><td>Q3</td><td>Level 1 (10)</td><td>CO1</td><td>C</td><td>Actuators vs. sensors</td></tr>
+          <tr><td>Q4</td><td>Level 2 (20)</td><td>CO2</td><td>B</td><td>Microcontrollers / SoCs (ESP32)</td></tr>
+          <tr><td>Q5</td><td>Level 2 (20)</td><td>CO2</td><td>A</td><td>I2C / SPI short-range buses</td></tr>
+          <tr><td>Q6</td><td>Level 2 (20)</td><td>CO2</td><td>C</td><td>Low-power wide-area networking</td></tr>
+          <tr><td>Q7</td><td>Level 2 (20)</td><td>CO3</td><td>B</td><td>MQTT broker &amp; pub/sub model</td></tr>
+          <tr><td>Q8</td><td>Level 3 (30)</td><td>CO3</td><td>A</td><td>Edge vs. cloud latency &amp; bandwidth</td></tr>
+          <tr><td>Q9</td><td>Level 3 (30)</td><td>CO4</td><td>C</td><td>TLS / mTLS transport encryption</td></tr>
+          <tr><td>Q10</td><td>Level 3 (30)</td><td>CO4</td><td>D</td><td>Unique device identity &amp; OTA signing</td></tr>
         </tbody>
       </table>
     </div>
@@ -132,16 +132,16 @@
 
   <script>
     const QUIZ = [
-      { level: 1, drops: 10, co: "CO1", q: "Which component measures the water content of soil?", opts: ["Relay", "Soil moisture sensor", "LDR", "Buzzer"], ans: 1 },
-      { level: 1, drops: 10, co: "CO1", q: "In this system, the water pump and its relay act as the:", opts: ["Sensing unit", "Cloud layer", "Actuation unit", "Power source"], ans: 2 },
-      { level: 1, drops: 10, co: "CO1", q: "Which IoT layer carries sensor data to the server?", opts: ["Network layer", "Perception layer", "Application layer", "Business layer"], ans: 0 },
-      { level: 2, drops: 20, co: "CO2", q: "Why is a capacitive moisture sensor preferred over a resistive one?", opts: ["It needs no power", "It corrodes less", "It measures rainfall", "It needs no calibration"], ans: 1 },
-      { level: 2, drops: 20, co: "CO2", q: "When Wi-Fi is active on an ESP32, an analog moisture sensor should be connected to:", opts: ["An ADC1 pin", "An ADC2 pin", "The 5 V pin", "The enable pin"], ans: 0 },
-      { level: 2, drops: 20, co: "CO2", q: "Which technology best links low-power sensor nodes spread over a large farm?", opts: ["Bluetooth Classic", "LoRa", "NFC", "USB"], ans: 1 },
-      { level: 2, drops: 20, co: "CO3", q: "Which lightweight publish/subscribe protocol suits sending sensor readings?", opts: ["FTP", "SMTP", "MQTT", "Telnet"], ans: 2 },
-      { level: 3, drops: 30, co: "CO3", q: "The pump starts below 30% moisture and stops above 45%. Why use two thresholds?", opts: ["To increase pump speed", "To avoid rapid on-off switching", "To save cloud storage", "To remove the need for sensors"], ans: 1 },
-      { level: 3, drops: 30, co: "CO4", q: "The internet fails during a hot afternoon. What is the best design response?", opts: ["Keep the pump on", "Shut down the system", "Wait for the cloud", "Run the threshold logic locally on the controller"], ans: 3 },
-      { level: 3, drops: 30, co: "CO4", q: "A moisture sensor gives an impossible value. The system should:", opts: ["Flag a fault, stop automatic watering in that zone and alert the farmer", "Run the pump continuously", "Treat the value as correct", "Delete all past data"], ans: 0 }
+      { level: 1, drops: 10, co: "CO1", q: "What best defines the Internet of Things (IoT)?", opts: ["A desktop operating system", "A network of physical objects embedded with sensors, software, and connectivity to exchange data", "A relational database engine", "A GPU rendering pipeline"], ans: 1 },
+      { level: 1, drops: 10, co: "CO1", q: "Which IoT architectural layer is primarily responsible for sensing physical conditions such as temperature or light?", opts: ["Perception (sensing) layer", "Presentation layer", "Session layer", "Database layer"], ans: 0 },
+      { level: 1, drops: 10, co: "CO1", q: "Which device is an actuator rather than a sensor?", opts: ["DHT22 humidity probe", "PIR motion detector", "Servo motor", "Photoresistor (LDR)"], ans: 2 },
+      { level: 2, drops: 20, co: "CO2", q: "Which hardware platform is commonly used as a Wi-Fi/BLE-capable IoT microcontroller?", opts: ["ATX desktop motherboard", "ESP32", "SATA SSD controller", "PCIe network card"], ans: 1 },
+      { level: 2, drops: 20, co: "CO2", q: "Which serial bus is widely used to connect a microcontroller to nearby digital sensors on a PCB?", opts: ["I2C or SPI", "DisplayPort", "Thunderbolt", "HDMI"], ans: 0 },
+      { level: 2, drops: 20, co: "CO2", q: "Which connectivity approach is best suited for infrequent, low-bandwidth messages from battery-powered devices over several kilometers?", opts: ["USB 3.2", "HDMI ARC", "LPWAN (such as LoRaWAN or NB-IoT)", "DisplayPort Alt Mode"], ans: 2 },
+      { level: 2, drops: 20, co: "CO3", q: "In an MQTT-based IoT system, what is the role of the broker?", opts: ["To compile C firmware", "To route published messages to subscribed clients based on topics", "To cool the CPU heatsink", "To assign MAC addresses on silicon"], ans: 1 },
+      { level: 3, drops: 30, co: "CO3", q: "What is a primary advantage of edge computing in an IoT data pipeline?", opts: ["Lower latency and reduced upstream bandwidth during intermittent connectivity", "Eliminating the need for firmware updates", "Guaranteed zero hardware failures", "Unlimited battery life without charging"], ans: 0 },
+      { level: 3, drops: 30, co: "CO4", q: "Which mechanism protects IoT telemetry from eavesdropping and tampering while in transit?", opts: ["Plaintext HTTP GET", "Disabling firewalls", "TLS / mTLS encryption", "Shorter JSON keys"], ans: 2 },
+      { level: 3, drops: 30, co: "CO4", q: "Which practice strengthens long-term IoT device security and fleet reliability?", opts: ["Hardcoding identical passwords across all units", "Leaving debug UART ports exposed in production", "Ignoring firmware patches", "Per-device credentials, signed OTA updates, and watchdog timers"], ans: 3 }
     ];
 
     let idx = 0, drops = 0, left = 30, timer = null;
@@ -160,7 +160,7 @@
     function render() {
       clearInterval(timer);
       if (idx >= QUIZ.length) {
-        const rank = drops >= 160 ? "Water Champion" : "Field Trainee";
+        const rank = drops >= 160 ? "IoT Architect" : "IoT Explorer";
         stage.innerHTML = `<h2>Completed! Total: ${drops} water drops</h2><p>Rank: <strong>${rank}</strong></p><button class="primary" onclick="location.reload()">Play Again</button>`;
         return;
       }
